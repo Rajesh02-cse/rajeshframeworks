@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brandCream: #fcf9f4;
+  --color-brandRust: #a65332;
+  --color-brandDark: #3b2a1a;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  /* We move it exactly one-third of the way because we will duplicate the images in React */
+  100% { transform: translateX(-33.3333%); } 
+}
+
+.infinite-scroll-container {
+  width: max-content;
+  /* Change '20s' to make it faster or slower. 'linear' ensures it never speeds up or slows down. */
+  animation: scrollLeft 20s linear infinite; 
+}
